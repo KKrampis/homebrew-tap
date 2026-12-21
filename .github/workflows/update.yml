@@ -1,0 +1,55 @@
+name: Update formulae and casks
+
+on:
+  schedule:
+    - cron: "23 7 * * *"   # daily, 07:23 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Regenerate every file even if the version is unchanged
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [apps.json, scripts/**, .github/workflows/update.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update.py ${{ inputs.force && '--force' || '' }}
+      - id: commit
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to update."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          msg="${{ steps.update.outputs.summary }}"
+          git commit -m "Update ${msg:-tap files}"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # Pushes made with the workflow token don't trigger other workflows, so test here.
+  test:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/test.yml
+    with:
+      ref: main

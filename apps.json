@@ -1,0 +1,53 @@
+[
+  {
+    "name": "mbox-tui",
+    "kind": "formula",
+    "repo": "KKrampis/mbox-reader",
+    "tag_prefix": "tui-v",
+    "desc": "Terminal reader for mbox mail archives with full-text search",
+    "homepage": "https://github.com/KKrampis/mbox-reader/blob/tui/tui/README.md",
+    "license": "GPL-3.0-or-later",
+    "bin": "mbox-tui",
+    "assets": {
+      "macos": "^mbox-tui-macos-universal\\.tar\\.gz$",
+      "linux_intel": "^mbox-tui-linux-x86_64\\.tar\\.gz$",
+      "linux_arm": "^mbox-tui-linux-aarch64\\.tar\\.gz$"
+    }
+  },
+  {
+    "name": "mbox-reader",
+    "kind": "cask",
+    "display": "Mbox Reader",
+    "repo": "KKrampis/mbox-reader",
+    "tag_prefix": "v",
+    "desc": "Read and search mbox mail archives with safe HTML rendering",
+    "homepage": "https://github.com/KKrampis/mbox-reader",
+    "app": "Mbox Reader.app",
+    "bundle_id": "io.github.kkrampis.mboxreader",
+    "assets": { "dmg": "_universal\\.dmg$" }
+  },
+  {
+    "name": "claude-folders",
+    "kind": "cask",
+    "display": "Claude Folders",
+    "repo": "KKrampis/claude-folders",
+    "tag_prefix": "v",
+    "desc": "File Claude Code conversation outputs into linked Markdown folders",
+    "homepage": "https://github.com/KKrampis/claude-folders",
+    "app": "Claude Folders.app",
+    "bundle_id": "io.github.kkrampis.claudefolders",
+    "assets": { "dmg": "_universal\\.dmg$" }
+  },
+  {
+    "name": "ai-search",
+    "kind": "cask",
+    "display": "AI Search",
+    "repo": "KKrampis/AI-search",
+    "tag_prefix": "v",
+    "desc": "Desktop client for Google AI Mode with a searchable local library",
+    "homepage": "https://github.com/KKrampis/AI-search",
+    "app": "AI Search.app",
+    "bundle_id": "io.github.kkrampis.aisearch",
+    "assets": { "dmg": "_universal\\.dmg$" }
+  }
+]

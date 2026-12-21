@@ -1,0 +1,78 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+    paths: [Formula/**, Casks/**, .github/workflows/test.yml]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_FROM_API: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Use this checkout as kkrampis/tap
+        run: |
+          taps="$(brew --repository)/Library/Taps/kkrampis"
+          mkdir -p "$taps"
+          rm -rf "$taps/homebrew-tap"
+          ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew tap
+      - name: brew style
+        run: brew style kkrampis/tap
+      - name: brew audit
+        run: |
+          for f in Formula/*.rb; do [ -e "$f" ] && brew audit --strict --formula "kkrampis/tap/$(basename "$f" .rb)"; done
+          # Casks: the apps are unsigned on purpose, so the Gatekeeper/signing checks are skipped.
+          for c in Casks/*.rb; do [ -e "$c" ] && brew audit --cask --except=signing "kkrampis/tap/$(basename "$c" .rb)"; done
+          true
+      - name: Install and test formulae
+        run: |
+          for f in Formula/*.rb; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" .rb)
+            brew install "kkrampis/tap/$n"
+            brew test "kkrampis/tap/$n"
+          done
+      - name: Install and uninstall casks
+        run: |
+          for c in Casks/*.rb; do
+            [ -e "$c" ] || continue
+            n=$(basename "$c" .rb)
+            brew install --cask "kkrampis/tap/$n"
+            app=$(sed -n 's/^  app "\(.*\)"/\1/p' "$c")
+            test -d "/Applications/$app"
+            echo "quarantine attribute: $(xattr -p com.apple.quarantine "/Applications/$app" 2>/dev/null || echo none)"
+            brew uninstall --cask "kkrampis/tap/$n"
+          done
+
+  linux:
+    runs-on: ubuntu-24.04
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Install and test formulae
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          taps="$(brew --repository)/Library/Taps/kkrampis"
+          mkdir -p "$taps" && ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          for f in Formula/*.rb; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" .rb)
+            brew install "kkrampis/tap/$n"
+            brew test "kkrampis/tap/$n"
+          done
