@@ -16,9 +16,9 @@ just that package. To use short names (`brew install mbox-tui`), trust the tap o
 | App | Type | Version | Install |
 | --- | --- | --- | --- |
 | [mbox-tui](https://github.com/KKrampis/mbox-reader/blob/tui/tui/README.md) | Terminal (formula) | 0.1.0 | `brew install kkrampis/tap/mbox-tui` |
-| [Mbox Reader](https://github.com/KKrampis/mbox-reader) | Mac app (cask) | — (no release yet) | `brew install --cask kkrampis/tap/mbox-reader` |
-| [Claude Folders](https://github.com/KKrampis/claude-folders) | Mac app (cask) | — (no release yet) | `brew install --cask kkrampis/tap/claude-folders` |
-| [AI Search](https://github.com/KKrampis/AI-search) | Mac app (cask) | — (no release yet) | `brew install --cask kkrampis/tap/ai-search` |
+| [Mbox Reader](https://github.com/KKrampis/mbox-reader) | Mac app (cask) | 0.1.0 | `brew install --cask kkrampis/tap/mbox-reader` |
+| [Claude Folders](https://github.com/KKrampis/claude-folders) | Mac app (cask) | 0.1.0 | `brew install --cask kkrampis/tap/claude-folders` |
+| [AI Search](https://github.com/KKrampis/AI-search) | Mac app (cask) | 0.1.0 | `brew install --cask kkrampis/tap/ai-search` |
 <!-- apps:end -->
 
 The Mac apps are not signed with an Apple Developer ID. Each cask clears the macOS quarantine flag after
