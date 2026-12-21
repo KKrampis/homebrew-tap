@@ -36,10 +36,21 @@ jobs:
         run: brew style --except-cops=FormulaAudit/ComponentsOrder kkrampis/tap
       - name: brew audit
         run: |
-          for f in Formula/*.rb; do [ -e "$f" ] && brew audit --strict --formula "kkrampis/tap/$(basename "$f" .rb)"; done
-          # Casks: the apps are unsigned on purpose, so the Gatekeeper/signing checks are skipped.
-          for c in Casks/*.rb; do [ -e "$c" ] && brew audit --cask --except=signing "kkrampis/tap/$(basename "$c" .rb)"; done
-          true
+          status=0
+          for f in Formula/*.rb; do
+            [ -e "$f" ] || continue
+            # The explicit version is needed on Linux (the URL would scan as "86.64"),
+            # so the macOS-only "version is redundant" finding is expected.
+            out=$(brew audit --strict --formula "kkrampis/tap/$(basename "$f" .rb)" 2>&1) || true
+            echo "$out"
+            if echo "$out" | grep -E '^\s*\* |problem' | grep -vE 'is redundant with version scanned|[0-9]+ problems? in [0-9]+ formulae? detected' | grep -q .; then status=1; fi
+          done
+          # Casks: the apps are unsigned on purpose, so the Gatekeeper/signing check is skipped.
+          for c in Casks/*.rb; do
+            [ -e "$c" ] || continue
+            brew audit --cask --except=signing "kkrampis/tap/$(basename "$c" .rb)" || status=1
+          done
+          exit $status
       - name: Install and test formulae
         run: |
           for f in Formula/*.rb; do
