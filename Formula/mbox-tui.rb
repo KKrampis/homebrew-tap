@@ -2,22 +2,22 @@
 class MboxTui < Formula
   desc "Terminal reader for mbox mail archives with full-text search"
   homepage "https://github.com/KKrampis/mbox-reader/blob/tui/tui/README.md"
-  version "0.1.0"
+  version "0.2.0"
   license "GPL-3.0-or-later"
 
   on_macos do
     url "https://github.com/KKrampis/mbox-reader/releases/download/tui-v#{version}/mbox-tui-macos-universal.tar.gz"
-    sha256 "1f020411c92ee0e046e90e73cc01754cb52f17175a3932f919a72bf4af9fbb83"
+    sha256 "bdf2b31e408b53df8946e9423195a10185b9c532cfa56c56f7a44e29ded8208a"
   end
 
   on_linux do
     on_intel do
       url "https://github.com/KKrampis/mbox-reader/releases/download/tui-v#{version}/mbox-tui-linux-x86_64.tar.gz"
-      sha256 "5f287c23224186c7550de49c9a74c45f37ce1fbad3736f21e08430648efefff0"
+      sha256 "9f77066afbf127907b82370a581f3b6d3b307929ecf71044cdeb852e7ddc6351"
     end
     on_arm do
       url "https://github.com/KKrampis/mbox-reader/releases/download/tui-v#{version}/mbox-tui-linux-aarch64.tar.gz"
-      sha256 "110a1b9d9012e389c81539739771219bd47a4fe0ce82b4bdf031c4830545cf8f"
+      sha256 "cd73591375a7817825dd1c23f773a6e927664bc2271bb251c55a711fec619858"
     end
   end
 
