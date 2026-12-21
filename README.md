@@ -3,11 +3,14 @@
 Homebrew packages for my apps. Mac apps are casks and terminal tools are formulae.
 
 ```sh
-brew tap kkrampis/tap          # once (optional: the full names below work without it)
 brew install kkrampis/tap/mbox-tui
 brew install --cask kkrampis/tap/mbox-reader
 brew upgrade                   # later: picks up new versions of everything
 ```
+
+Since Homebrew 6, packages from third-party taps must be trusted. Installing by the full name (as above) trusts
+just that package. To use short names (`brew install mbox-tui`), trust the tap once:
+`brew tap kkrampis/tap && brew trust kkrampis/tap`.
 
 <!-- apps:start -->
 | App | Type | Version | Install |

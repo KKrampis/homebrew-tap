@@ -28,9 +28,12 @@ jobs:
           mkdir -p "$taps"
           rm -rf "$taps/homebrew-tap"
           ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust kkrampis/tap
           brew tap
+      # Prebuilt-binary formulae put url/sha256 inside on_macos/on_linux, which
+      # homebrew-core's style forbids (it requires building from source).
       - name: brew style
-        run: brew style kkrampis/tap
+        run: brew style --except-cops=FormulaAudit/ComponentsOrder kkrampis/tap
       - name: brew audit
         run: |
           for f in Formula/*.rb; do [ -e "$f" ] && brew audit --strict --formula "kkrampis/tap/$(basename "$f" .rb)"; done
@@ -70,6 +73,7 @@ jobs:
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           taps="$(brew --repository)/Library/Taps/kkrampis"
           mkdir -p "$taps" && ln -s "$GITHUB_WORKSPACE" "$taps/homebrew-tap"
+          brew trust kkrampis/tap
           for f in Formula/*.rb; do
             [ -e "$f" ] || continue
             n=$(basename "$f" .rb)
