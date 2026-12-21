@@ -8,15 +8,14 @@ cask "mbox-reader" do
   desc "Read and search mbox mail archives with safe HTML rendering"
   homepage "https://github.com/KKrampis/mbox-reader"
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "Mbox Reader.app"
 
   # The app is not signed with an Apple Developer ID, so clear the quarantine
   # flag; otherwise Gatekeeper refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/Mbox Reader.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Mbox Reader.app"], must_succeed: false
   end
 
   zap trash: [

@@ -133,15 +133,14 @@ cask "{app["name"]}" do
   desc {ruby_str(app["desc"])}
   homepage {ruby_str(app["homepage"])}
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app {ruby_str(a)}
 
   # The app is not signed with an Apple Developer ID, so clear the quarantine
   # flag; otherwise Gatekeeper refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{{appdir}}/{a}"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{{{appdir}}}}/{a}"], must_succeed: false
   end
 
   zap trash: [

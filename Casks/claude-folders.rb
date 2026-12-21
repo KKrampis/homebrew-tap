@@ -8,15 +8,14 @@ cask "claude-folders" do
   desc "File Claude Code conversation outputs into linked Markdown folders"
   homepage "https://github.com/KKrampis/claude-folders"
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "Claude Folders.app"
 
   # The app is not signed with an Apple Developer ID, so clear the quarantine
   # flag; otherwise Gatekeeper refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/Claude Folders.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Claude Folders.app"], must_succeed: false
   end
 
   zap trash: [

@@ -8,15 +8,14 @@ cask "ai-search" do
   desc "Desktop client for Google AI Mode with a searchable local library"
   homepage "https://github.com/KKrampis/AI-search"
 
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "AI Search.app"
 
   # The app is not signed with an Apple Developer ID, so clear the quarantine
   # flag; otherwise Gatekeeper refuses to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/AI Search.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/AI Search.app"], must_succeed: false
   end
 
   zap trash: [
