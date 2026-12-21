@@ -33,7 +33,7 @@ jobs:
       # Prebuilt-binary formulae put url/sha256 inside on_macos/on_linux, which
       # homebrew-core's style forbids (it requires building from source).
       - name: brew style
-        run: brew style --except-cops=FormulaAudit/ComponentsOrder kkrampis/tap
+        run: brew style --except-cops=FormulaAudit/ComponentsOrder Formula Casks
       - name: brew audit
         run: |
           status=0
