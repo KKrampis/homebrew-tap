@@ -8,7 +8,7 @@ cask "ai-search" do
   desc "Desktop client for Google AI Mode with a searchable local library"
   homepage "https://github.com/KKrampis/AI-search"
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "AI Search.app"
 

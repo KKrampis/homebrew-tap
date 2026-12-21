@@ -8,7 +8,7 @@ cask "claude-folders" do
   desc "File Claude Code conversation outputs into linked Markdown folders"
   homepage "https://github.com/KKrampis/claude-folders"
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "Claude Folders.app"
 

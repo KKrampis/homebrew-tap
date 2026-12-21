@@ -133,7 +133,7 @@ cask "{app["name"]}" do
   desc {ruby_str(app["desc"])}
   homepage {ruby_str(app["homepage"])}
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app {ruby_str(a)}
 

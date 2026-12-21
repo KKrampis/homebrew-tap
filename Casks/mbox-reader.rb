@@ -8,7 +8,7 @@ cask "mbox-reader" do
   desc "Read and search mbox mail archives with safe HTML rendering"
   homepage "https://github.com/KKrampis/mbox-reader"
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "Mbox Reader.app"
 
